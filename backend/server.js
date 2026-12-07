@@ -3,6 +3,9 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const projectRoutes = require("./routes/projectRoutes");
 const proposalRoutes = require("./routes/proposalRoutes");
+const taskRoutes = require("./routes/taskRoutes");
+const milestoneRoutes = require("./routes/milestoneRoutes");
+const changeRequestRoutes = require("./routes/changeRequestRoutes");
 
 dotenv.config();
 
@@ -24,6 +27,11 @@ app.use(cors({
 
 app.use(express.json());
 const authRoutes = require("./routes/authRoutes");
+app.use("/api/tasks", taskRoutes);
+
+app.use("/api/milestones", milestoneRoutes);
+
+app.use("/api/changes", changeRequestRoutes);
 
 app.use("/api/auth", authRoutes);
 
